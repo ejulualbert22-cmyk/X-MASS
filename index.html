@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #061b13, #103d29, #071b14);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px 28px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 25px;
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 60px rgba(0,0,0,.4);
+    z-index: 2;
+}
+
+.tree {
+    font-size: 65px;
+    animation: pulse 2s infinite;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 8vw, 48px);
+    color: #f7d978;
+    margin: 12px 0;
+}
+
+.subtitle {
+    color: #e8f4e9;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin: 15px 0 8px;
+    color: #f7d978;
+    font-size: 13px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #b8d8c1;
+    background: #f5fff7;
+    color: #123322;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 23px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #c52b35, #e64b4b);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #c52b3570;
+}
+
+#message {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255,255,255,.1);
+    border-radius: 15px;
+    line-height: 1.8;
+}
+
+#message h2 {
+    color: #f7d978;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+}
+
+.balloons {
+    position: absolute;
+    bottom: -120px;
+    font-size: 38px;
+    animation: floatUp 12s linear infinite;
+    opacity: .8;
+    z-index: 1;
+}
+
+.b1 { left: 8%; animation-delay: 0s; }
+.b2 { left: 28%; animation-delay: 3s; }
+.b3 { left: 68%; animation-delay: 1s; }
+.b4 { left: 88%; animation-delay: 5s; }
+
+.snow {
+    position: absolute;
+    top: -20px;
+    color: white;
+    animation: snowfall linear infinite;
+    opacity: .7;
+}
+
+footer {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #b9d5c0;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-120vh) rotate(20deg);
+    }
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.12); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="balloons b1">🎈</div>
+<div class="balloons b2">🎈</div>
+<div class="balloons b3">🎈</div>
+<div class="balloons b4">🎈</div>
+
+<div class="card">
+
+<div class="tree">🎄</div>
+
+<h1>Merry Christmas!</h1>
+
+<p class="subtitle">
+Christmas is a season of love, joy and appreciation.
+<br>
+Let's make this Christmas special!
+</p>
+
+<form id="christmasForm">
+
+<label for="name">What is your beautiful name?</label>
+<input
+type="text"
+id="name"
+placeholder="Enter your name..."
+required
+>
+
+<label for="relationship">Who are you to me?</label>
+
+<select id="relationship" required>
+<option value="">Select your relationship</option>
+<option value="Customer">Customer</option>
+<option value="Friend">Friend</option>
+<option value="Family Member">Family Member</option>
+<option value="Relative">Relative</option>
+</select>
+
+<button type="submit">
+🎁 Get Your Christmas Message
+</button>
+
+</form>
+
+<div id="message">
+<h2 id="greeting"></h2>
+<p id="greetingText"></p>
+</div>
+
+<footer>
+✨ Wishing you peace, love and happiness ✨
+<br><br>
+© 2026 Christmas Celebration
+</footer>
+
+</div>
+</div>
+
+<script>
+
+// Generate falling snowflakes
+for (let i = 0; i < 35; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "❄";
+    snow.style.left = Math.random() * 100 + "%";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    snow.style.animationDelay = Math.random() * 8 + "s";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    document.body.appendChild(snow);
+}
+
+// Christmas greeting
+document.getElementById("christmasForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const relationship = document.getElementById("relationship").value;
+
+    if (!name || !relationship) return;
+
+    document.getElementById("greeting").textContent =
+        "Merry Christmas, " + name + "! 🎄";
+
+    document.getElementById("greetingText").textContent =
+        "To my wonderful " + relationship +
+        ", may your Christmas be filled with happiness, love, laughter and countless blessings. Thank you for being part of my journey. Wishing you a prosperous New Year 2027! 🎁❤️";
+
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("message").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+});
+
+</script>
+
+</body>
+</html>
